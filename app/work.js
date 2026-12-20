@@ -1,5 +1,5 @@
 import {check,find,qty} from '../core/db.js'
-export default {seed:{cards:Array.from({length:30},(_,i)=>({id:String(i+1),title:'Task '+(i+1),lane:['Backlog','Doing','Done'][i%3],position:1+Math.floor(i/3),version:1}))},actions:{
+export default {seed:{cards:Array.from({length:30},(_,i)=>({id:String(i+1),sharedSeed:true,title:'Task '+(i+1),lane:['Backlog','Doing','Done'][i%3],position:1+Math.floor(i/3),version:1}))},actions:{
  revise(s,a,e){
   const r=find(s.cards,a.id)
   check(+a.version===r.version,'Refresh the card before applying your draft')

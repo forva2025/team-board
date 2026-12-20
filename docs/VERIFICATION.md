@@ -1,55 +1,52 @@
 # Local verification · Team issue board
 
-Windows, Node.js 26.15.1, npm 11.21.3, React 19.3.1, PGlite 0.6.3 and installed Google Chrome. Commands ran from this repository with synthetic local data. No managed or standalone PostgreSQL server was used. These are captured summaries of successful runs, with trace IDs and incidental output omitted.
+Windows with Node.js v26.15.1, existing dependencies, installed Chrome and synthetic fixtures. The tests use embedded PGlite. These runs do not verify standalone PostgreSQL or deployment. Times are UTC completion times. Selected result lines follow each command.
 
 ## npm.cmd run build
 
-Exit 0 · 2026-12-20T08:42:53.831Z
+Exit 0 · 2026-12-20T09:12:49.235Z
 
-    Done in 113ms
+    Done in 670ms
 
 ## npm.cmd test
 
-Exit 0 · 2026-12-20T08:47:13.337Z
+Exit 0 · 2026-12-20T09:13:20.777Z
 
-    ✔ stale move rejected and lane positions compact (44.0835ms)
-    ✔ feed replay after disconnected writes (3.931ms)
-    ✔ versioned edits and bounded feed recovery (2.2154ms)
-    ✔ workers require IPC and relay routes are private (306.4726ms)
-    ✔ external database settings cannot start a demo (1.2858ms)
-    ✔ service connection scopes reject shared databases (6.0267ms)
-    ✔ command limits reset and isolate principals (0.6435ms)
-    ✔ team-board contract maps public commands to actual handlers (8.6196ms)
-    ✔ migrate legacy rows once, preserve history and enforce balance constraints (5011.505ms)
-    ✔ malformed event and changed rows roll back together (3728.6254ms)
-    ✔ token expiry, audience, revocation and private child environment (9.0853ms)
-    ✔ runtime runs no DDL and refuses a different workspace binding (7289.6101ms)
-    ✔ PostgreSQL rollback, duplicate delivery and outbox acknowledgement (11029.2614ms)
-    ✔ React dashboard team-board (602.5511ms)
-    ℹ tests 14
+    ✔ stale move rejected and lane positions compact (30.1705ms)
+    ✔ feed replay after disconnected writes (1.3113ms)
+    ✔ versioned edits and bounded feed recovery (1.2625ms)
+    ✔ workers require IPC and relay routes are private (351.1448ms)
+    ✔ external database settings cannot start a demo (1.4174ms)
+    ✔ service connection scopes reject shared databases (5.3876ms)
+    ✔ command limits reset and isolate principals (0.4855ms)
+    ✔ team-board contract maps public commands to actual handlers (10.6955ms)
+    ✔ migrate legacy rows once, preserve history and enforce balance constraints (4239.9535ms)
+    ✔ malformed event and changed rows roll back together (3483.5776ms)
+    ✔ stable key survives changed business state but not a different payload or caller (4114.6452ms)
+    ✔ each protected retry authenticates again including revocation (6.7195ms)
+    ✔ absent users, unknown routes, mismatched workspaces and fake relay sources fail closed (0.7483ms)
+    ✔ token expiry, audience, revocation and private child environment (11.1301ms)
+    ✔ runtime runs no DDL and refuses a different workspace binding (6237.5576ms)
+    ✔ PostgreSQL rollback, duplicate delivery and outbox acknowledgement (5845.8778ms)
+    ✔ React dashboard team-board (778.536ms)
+    ℹ tests 17
     ℹ suites 0
-    ℹ pass 14
+    ℹ pass 17
     ℹ fail 0
     ℹ cancelled 0
     ℹ skipped 0
     ℹ todo 0
-    ℹ duration_ms 33572.1395
-
-## npm.cmd run test:protected
-
-Exit 0 · 2026-12-20T08:47:36.840Z
-
-    PASS team_board 8 concurrent requests, scope, role, conflict, ownership and private operation
+    ℹ duration_ms 28995.1547
 
 ## npm.cmd run smoke
 
-Exit 0 · 2026-12-20T08:51:09.784Z
+Exit 0 · 2026-12-20T09:13:35.472Z
 
     PASS Team issue board replay
 
 ## npm.cmd run test:browser
 
-Exit 0 · 2026-12-20T08:43:14.268Z
+Exit 0 · 2026-12-20T09:14:11.227Z
 
     UI create Saved
     UI move Saved
@@ -61,4 +58,4 @@ Exit 0 · 2026-12-20T08:43:14.268Z
 - dashboard.png · 61952 bytes · SHA-256 7092201d50e016f1d1242a3889311400eb10a345ba2bbc36b6f9997a1459d5b4
 - mobile.png · 41872 bytes · SHA-256 1d77fc4f2fc0d7d63f49240680439b57ee10b0b8a83d1855d40b1dcc92671c4b
 
-The browser test used a fresh profile at two viewport sizes, submitted sample commands, checked API state and reloaded the page before capture. It does not cover all paths, assistive devices or physical mobile browsers. External database permissions, backups, TLS, crash recovery and public hosting remain unverified.
+The browser workflow checked saved state after reloading and horizontal overflow at 1440 × 1120 and 412 × 915. It covers selected actions in desktop Chrome with two viewport sizes.
