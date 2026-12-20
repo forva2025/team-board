@@ -1,0 +1,1 @@
+export const accent="#23528d",description="Prioritize issues, coordinate assignments and replay team activity.",metrics=[{"name":"Issues","path":"work.cards"},{"name":"Comments","path":"discussion.comments"},{"name":"Updates","path":"feed.events"}]
